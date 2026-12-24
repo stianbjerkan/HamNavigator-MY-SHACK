@@ -1,6 +1,7 @@
 """Verified GitHub release downloads, independent of the user interface."""
 from __future__ import annotations
 import ui_language
+from local_retention import INSTALLER, old_installers, prune
 import hashlib
 import json
 import os
@@ -13,7 +14,7 @@ import urllib.request
 
 REPOSITORY = 'stianbjerkan/HamNavigator-MY-SHACK'
 API_URL = f'https://api.github.com/repos/{REPOSITORY}/releases/latest'
-ASSET_NAME = 'HamNavigator-MY-SHACK-Setup.exe'
+ASSET_NAME = INSTALLER
 
 
 class UpdateCancelled(Exception):
@@ -101,6 +102,7 @@ def download_update(info, cache, progress, cancel, opener=urllib.request.urlopen
         if received != info['size'] or digest.hexdigest() != info['sha256']:
             raise ValueError(ui_language.t('Kontrollsummen stemmer ikke. Last ned oppdateringen på nytt.'))
         os.replace(part, target)
+        prune(old_installers, cache, target)
         return target
     finally:
         part.unlink(missing_ok=True)

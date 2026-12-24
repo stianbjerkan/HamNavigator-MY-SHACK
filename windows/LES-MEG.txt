@@ -1,5 +1,7 @@
-HamNavigator MY SHACK 1.9.25
-14. november 2026
+HamNavigator MY SHACK 1.9.26
+24. desember 2026
+
+Talemodellen (486 MB) er valgfri. Last den ned eller fjern den i Kallesignallytter. En installert modell beholdes ved oppdatering. HamNavigator beholder de 20 nyeste automatiske loggbokkopiene og de to nyeste nedlastede PC-oppdateringene. Egne eksporter og lokale Cloud-kopier er uendret.
 
 Oversikten og loggboken henter endringer når de trengs. En synkronisering uten endringer laster ikke inn hele loggboken på nytt.
 

@@ -1731,5 +1731,11 @@
   "Forespørselen er for stor.": "Begäran är för stor.",
   "For mange forsøk. Vent litt og prøv igjen.": "För många försök. Vänta ett ögonblick och försök igen.",
   "Ingen tilgang.": "Åtkomst nekad.",
-  " MB).\nTrykk «Oppdater nå» for å laste ned og starte installasjonen. HamNavigator starter lagring og normal avslutning straks installatøren åpnes. Fullfør åpne dialoger i Digital og Map. Avslutt radiokjøringen først.": " MB).\nTryck på Uppdatera nu för att ladda ned och starta installationen. HamNavigator börjar spara och stänga normalt så snart installationsprogrammet öppnas. Slutför öppna dialoger i Digital och Map. Stoppa radiotrafiken först."
+  " MB).\nTrykk «Oppdater nå» for å laste ned og starte installasjonen. HamNavigator starter lagring og normal avslutning straks installatøren åpnes. Fullfør åpne dialoger i Digital og Map. Avslutt radiokjøringen først.": " MB).\nTryck på Uppdatera nu för att ladda ned och starta installationen. HamNavigator börjar spara och stänga normalt så snart installationsprogrammet öppnas. Slutför öppna dialoger i Digital och Map. Stoppa radiotrafiken först.",
+  "Filkontrollen feilet. Den lokale filen ble ikke endret.": "Filkontrollen misslyckades. Den lokala filen ändrades inte.",
+  "Last ned talemodellen i Kallesignallytter først.": "Ladda först ner talmodellen i Anropssignallyssnare.",
+  "Vent til talemodellen er ferdig behandlet.": "Vänta tills åtgärden för talmodellen är klar.",
+  "Kunne ikke laste ned talemodellen. Kontroller nettet og prøv igjen.": "Kunde inte ladda ner talmodellen. Kontrollera anslutningen och försök igen.",
+  "Kontroller ledig plass og skrivetilgang til modellmappen.": "Kontrollera ledigt diskutrymme och skrivåtkomst till modellmappen.",
+  "Kunne ikke behandle talemodellen. Prøv igjen.": "Kunde inte uppdatera talmodellen. Försök igen."
 }

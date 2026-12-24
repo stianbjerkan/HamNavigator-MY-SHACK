@@ -910,6 +910,8 @@ class Handler(BaseHTTPRequestHandler):
                 result = modules_update(raw.get('modules'))
             elif path == '/api/audio/devices':
                 result = {'devices':list_devices()}
+            elif path == '/api/audio/model':
+                result = AUDIO.manage_model(raw.get('action'))
             elif path == '/api/audio/start':
                 if 'listener' not in STATE['settings'].get('modules',MODULE_IDS):
                     raise ValueError(ui_language.t('Velg Kallesignallytter under Velg moduler først.'))
@@ -1052,6 +1054,7 @@ def stop_backend(server):
         with lock:
             BACKEND_SHUTDOWN_PHASE='radio'
             set_udp(False,STATE['settings']['udp_port']);DX_STOP.set();AUDIO.stop()
+            AUDIO.speech.cancel.set()
             BACKEND_SHUTDOWN_PHASE='save'
             with LOCK:refresh_shared();persist()
         BACKEND_SHUTDOWN_PHASE='http'
@@ -1089,6 +1092,9 @@ def main():
     args = parser.parse_args()
     if args.server:
         load_state()
+        if os.name == 'nt' and 'LOCALAPPDATA' in os.environ and not os.environ.get('RADIOASSISTENT_DATA'):
+            from local_retention import old_installers, prune
+            prune(old_installers, Path(os.environ['LOCALAPPDATA']) / 'HamNavigator/updates')
         CLOUD=Sync(DATA_DIR,cloud_snapshot,cloud_apply)
         CLOUD.start()
         server = ThreadingHTTPServer(('127.0.0.1',PORT),Handler)

@@ -1731,5 +1731,11 @@
   "Forespørselen er for stor.": "The request is too large.",
   "For mange forsøk. Vent litt og prøv igjen.": "Too many attempts. Wait a moment and try again.",
   "Ingen tilgang.": "Access denied.",
-  " MB).\nTrykk «Oppdater nå» for å laste ned og starte installasjonen. HamNavigator starter lagring og normal avslutning straks installatøren åpnes. Fullfør åpne dialoger i Digital og Map. Avslutt radiokjøringen først.": " MB).\nPress Update now to download and start installation. HamNavigator begins saving and normal shutdown as soon as the installer opens. Complete open dialogs in Digital and Map. Stop radio operation first."
+  " MB).\nTrykk «Oppdater nå» for å laste ned og starte installasjonen. HamNavigator starter lagring og normal avslutning straks installatøren åpnes. Fullfør åpne dialoger i Digital og Map. Avslutt radiokjøringen først.": " MB).\nPress Update now to download and start installation. HamNavigator begins saving and normal shutdown as soon as the installer opens. Complete open dialogs in Digital and Map. Stop radio operation first.",
+  "Filkontrollen feilet. Den lokale filen ble ikke endret.": "Verification failed. The local file was left unchanged.",
+  "Last ned talemodellen i Kallesignallytter først.": "Download the speech model in Callsign listener first.",
+  "Vent til talemodellen er ferdig behandlet.": "Wait for the speech model operation to finish.",
+  "Kunne ikke laste ned talemodellen. Kontroller nettet og prøv igjen.": "Could not download the speech model. Check your connection and try again.",
+  "Kontroller ledig plass og skrivetilgang til modellmappen.": "Check free disk space and write access to the model folder.",
+  "Kunne ikke behandle talemodellen. Prøv igjen.": "Could not update the speech model. Try again."
 }

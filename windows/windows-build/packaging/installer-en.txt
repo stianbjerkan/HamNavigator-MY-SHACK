@@ -1,4 +1,6 @@
-HamNavigator MY SHACK 1.9.25
+HamNavigator MY SHACK 1.9.26
+
+The speech model (486 MB) is optional. Download or remove it in Callsign listener. Updates keep existing models. HamNavigator keeps the last 20 automatic logbook backups and the two latest downloaded PC updates. Manual exports and local Cloud backups are unchanged.
 
 The overview and logbook load changes when needed. A sync with no changes no longer reloads the entire logbook.
 

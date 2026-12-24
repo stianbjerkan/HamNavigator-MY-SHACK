@@ -4,6 +4,7 @@ Digital's table and MY SHACK's JSON are projections, never independent logs.
 The command line bridge uses the same implementation as the desktop backend.
 """
 import ui_language
+from local_retention import old_snapshots, prune
 import copy,datetime,hashlib,json,os,re,sys,time,uuid
 from pathlib import Path
 from contextlib import contextmanager
@@ -83,7 +84,12 @@ def locked(path):
 def archive(path):
     if path.exists():
         target=path.parent/'backups'/(datetime.datetime.now().strftime('%Y%m%d-%H%M%S-')+uuid.uuid4().hex[:8]+'-'+path.name)
-        target.parent.mkdir(exist_ok=True);target.write_bytes(path.read_bytes())
+        target.parent.mkdir(exist_ok=True)
+        with target.open('xb') as backup:
+            backup.write(path.read_bytes())
+            backup.flush()
+            os.fsync(backup.fileno())
+        return target
 
 def edim_rows(text,station=''):
     rows=[]
@@ -112,10 +118,17 @@ class SharedLog:
     def _write(self,rows):
         text=dump(rows)
         if self.path.exists() and self.path.read_text(encoding='utf-8-sig')==text:return
-        archive(self.path);atomic(self.path,text)
+        backup = archive(self.path)
+        atomic(self.path,text)
+        if backup:
+            prune(old_snapshots, self.path, backup)
     def initialize(self):
         with locked(self.path):
-            if self.path.exists():return self._read()
+            if self.path.exists():
+                rows = self._read()
+                if rows:
+                    prune(old_snapshots, self.path)
+                return rows
             sources=[];old=self.data/'data.json';station=''
             if old.exists():
                 d=json.loads(old.read_text(encoding='utf-8-sig'));station=d.get('settings',{}).get('call','');sources.append((old,[normalize(q) for q in d.get('qsos',[])]))

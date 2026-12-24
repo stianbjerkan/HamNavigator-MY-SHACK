@@ -9,10 +9,18 @@ const listenerUI = (()=>{
     $('#audio-error').textContent=data.error||'';
     $('#audio-level').value=data.level_db;
     $('#audio-level-label').textContent=data.level_db.toFixed(0)+' dBFS';
-    const waiting=data.processing;
+    const waiting=data.processing||!!data.model_task;
+    $('#model-status').textContent=data.model_task==='download'?'Laddar ner '+data.model_percent+' %':
+      data.model_task==='remove'?'Kontrollerar och tar bort …':data.model_ready?'Installerad':'Inte installerad';
+    $('#model-error').textContent=data.model_error||'';
+    $('#model-download').hidden=data.model_ready||!!data.model_task;
+    $('#model-remove').hidden=!data.model_ready||!!data.model_task;
+    $('#model-cancel').hidden=data.model_task!=='download';
+    $('#model-download').disabled=$('#model-remove').disabled=data.running||waiting;
+    $('#model-cancel').disabled=false;
     $('#audio-start').disabled=data.running||waiting||!$('#audio-device').value||!data.model_ready;
     $('#audio-stop').disabled=!data.running;
-    $('#audio-file-button').disabled=data.running||waiting;
+    $('#audio-file-button').disabled=data.running||waiting||!data.model_ready;
     $('#audio-clear').disabled=data.running||waiting;
     for(const id of ['audio-device','audio-language','audio-gate','audio-filter','audio-devices-refresh'])$('#'+id).disabled=data.running||waiting;
     $('#audio-runtime').textContent=[data.model_ready?"Lokal talmodell redo":"Talmodell saknas",data.device?"Källa: "+data.device:'',data.dropped?data.dropped+" ljudsegment hoppades över eftersom taligenkänningen inte hann med":'',data.peak_db>-1?"Ljudet överstyrs – sänk ingångsnivån":''].filter(Boolean).join(' · ');
@@ -55,6 +63,15 @@ const listenerUI = (()=>{
       render(data);
     }catch(error){$('#audio-status').textContent="Förlorad kontakt med lyssnaren";$('#audio-error').textContent=error.message;}
     finally{busy=false;}
+  }
+  for(const operation of ['download','remove','cancel']){
+    const button=$('#model-'+operation);
+    button.onclick=action(async()=>{
+      if(operation==='remove'&&!confirm(button.dataset.confirm))return;
+      button.disabled=true;
+      try{render(await api('audio/model',{action:operation}));}
+      finally{await poll();}
+    });
   }
   $('#audio-devices-refresh').onclick=action(refreshDevices);
   $('#audio-device').onchange=()=>render(current);
@@ -112,7 +129,7 @@ const listenerUI = (()=>{
   });
   // Hidden account/home pages must not probe audio hardware during startup.
   function visible(){return window.hnAuthorized===true && !document.hidden && $('#page-listener').classList.contains('active');}
-  function opened(){if(visible()&&!devicesLoaded)refreshDevices().catch(error=>{$('#audio-error').textContent=error.message;});}
+  function opened(){if(!visible())return;poll();if(!devicesLoaded)refreshDevices().catch(error=>{$('#audio-error').textContent=error.message;});}
   document.addEventListener('hamnavigator-page-changed',opened);
   document.addEventListener('visibilitychange',opened);
   opened();

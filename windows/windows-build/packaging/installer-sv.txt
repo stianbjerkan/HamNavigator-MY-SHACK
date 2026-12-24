@@ -1,4 +1,6 @@
-HamNavigator MY SHACK 1.9.25
+HamNavigator MY SHACK 1.9.26
+
+Talmodellen (486 MB) är valfri. Ladda ner eller ta bort den i Anropssignallyssnare. Befintliga modeller behålls vid uppdatering. HamNavigator behåller de 20 senaste automatiska loggbokskopiorna och de två senaste hämtade datoruppdateringarna. Egna exporter och lokala Cloud-kopior påverkas inte.
 
 Översikten och loggboken hämtar ändringar när det behövs. En synkronisering utan ändringar läser inte in hela loggboken på nytt.
 

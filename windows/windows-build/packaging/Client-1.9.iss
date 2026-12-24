@@ -31,7 +31,7 @@ Name: "norwegian"; MessagesFile: "compiler:Languages\Norwegian.isl"
 
 [Files]
 Source: "prepare_update.py"; Flags: dontcopy
-Source: "..\..\bygg\klient\*"; DestDir: "{app}"; Excludes: "release\HamNavigator\settings\*,*.obj,*.pyc,__pycache__\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\..\bygg\klient\*"; DestDir: "{app}"; Excludes: "\models\whisper-small\*,release\HamNavigator\settings\*,*.obj,*.pyc,__pycache__\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "..\..\bygg\klient\release\HamNavigator\settings\*"; DestDir: "{app}\release\HamNavigator\settings"; Excludes: "resources\url_help\en\help_en.html,resources\url_help\ru\help_ru.html"; Flags: onlyifdoesntexist uninsneveruninstall recursesubdirs createallsubdirs
 Source: "..\..\bygg\klient\release\HamNavigator\settings\resources\url_help\en\help_en.html"; DestDir: "{app}\release\HamNavigator\settings\resources\url_help\en"; Flags: ignoreversion
 Source: "..\..\bygg\klient\release\HamNavigator\settings\resources\url_help\ru\help_ru.html"; DestDir: "{app}\release\HamNavigator\settings\resources\url_help\ru"; Flags: ignoreversion

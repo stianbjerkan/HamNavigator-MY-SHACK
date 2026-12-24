@@ -1,6 +1,7 @@
 """Local voice callsign assistance. No cloud inference or automatic logging."""
 from __future__ import annotations
 import ui_language
+from speech_model import ModelError, SpeechModel
 import base64
 import collections
 import datetime as dt
@@ -184,6 +185,7 @@ class CallsignListener:
         self.control_lock = threading.Lock()
         self.model_lock = threading.Lock()
         self.model = None
+        self.speech = SpeechModel(MODEL_PATH)
         self.capture_thread = None
         self.worker_thread = None
         self.stop_event = threading.Event()
@@ -194,7 +196,22 @@ class CallsignListener:
 
     def snapshot(self):
         with self.lock:
-            return {**self.state, 'results':list(self.results), 'model_ready':(MODEL_PATH/'model.bin').is_file(), 'model_loaded':self.model is not None}
+            return {**self.state, 'results':list(self.results), **self.speech.status(), 'model_loaded':self.model is not None}
+
+    def manage_model(self, action):
+        with self.control_lock:
+            if (self.state['running'] or self.state['processing'] or
+                    any(t and t.is_alive() for t in (self.capture_thread, self.worker_thread))):
+                raise ValueError(ui_language.t('Stopp lytteren og vent til tolkingen er ferdig først.'))
+            if action == 'remove':
+                with self.model_lock:
+                    self.model = None
+            self.speech.start(action)
+            return self.snapshot()
+
+    def require_model(self):
+        if not self.speech.status()['model_ready']:
+            raise ValueError(ui_language.t('Last ned talemodellen i Kallesignallytter først.'))
 
     def touch(self, session):
         with self.lock:
@@ -207,9 +224,11 @@ class CallsignListener:
         if self.model is None:
             load_dependencies()
             from faster_whisper import WhisperModel
-            if not (MODEL_PATH/'model.bin').is_file():
-                raise ValueError(ui_language.t('Talemodellen mangler. Kjør klargjøringen beskrevet i LES-MEG.'))
-            self.model = WhisperModel(str(MODEL_PATH), device='cpu',compute_type='int8',cpu_threads=8,local_files_only=True)
+            try:
+                self.speech.check()
+            except ModelError as exc:
+                raise ValueError(ui_language.t(str(exc))) from exc
+            self.model = WhisperModel(str(self.speech.path), device='cpu',compute_type='int8',cpu_threads=8,local_files_only=True)
         return self.model
 
     def transcribe(self, samples, language='en'):
@@ -361,6 +380,7 @@ class CallsignListener:
             language = config.get('language','en')
             if language not in ('en','no','auto'):
                 raise ValueError(ui_language.t('Velg engelsk, norsk eller automatisk språk.'))
+            self.require_model()
             device = next((d for d in list_devices() if d['id']==device_id),None)
             if not device:
                 raise ValueError(ui_language.t('Lydkilden finnes ikke. Oppdater listen.'))
@@ -402,6 +422,7 @@ class CallsignListener:
         with self.control_lock:
             if self.state['running'] or self.state['processing'] or self.worker_thread and self.worker_thread.is_alive():
                 raise ValueError(ui_language.t('Stopp lyttingen og vent til tolkingen er ferdig før du åpner en lydfil.'))
+            self.require_model()
             with self.lock:
                 self.state.update(processing=True,error='',message=ui_language.t('Tolker WAV-filen …'))
         def work():
